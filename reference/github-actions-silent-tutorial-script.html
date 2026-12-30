@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub Actions Silent Tutorial Script</title>
+    <link rel="stylesheet" href="../assets/course.css">
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Recording Script</p>
+      <h1>GitHub Actions silent tutorial</h1>
+      <p>Each bold caption is the exact short text to type in the side panel. Replace one caption with the next as the screen changes.</p>
+      <p>This walkthrough applies to any repository. The recording uses a TypeScript project as its example, but the workflow structure is the same for other languages and frameworks.</p>
+
+      <h2>1. Start in your repository</h2>
+      <section class="script-card">
+        <p class="direction">Show: The home page of the example repository. Point to the Actions tab.</p>
+        <p class="caption">To follow along, navigate to a GitHub repository that you own or have permission to edit.</p>
+        <p class="caption">Open the Actions tab to view available workflows, recent runs, results, and execution logs.</p>
+        <p class="caption">If the Actions tab is missing, an administrator may need to enable GitHub Actions in the repository settings.</p>
+      </section>
+
+      <h2>2. Check the prerequisites</h2>
+      <section class="script-card">
+        <p class="direction">Show: The repository files, package scripts, and Settings → Actions page as each item is mentioned.</p>
+        <p class="caption">Before creating a workflow, confirm that you can add files to the repository and create a branch or pull request.</p>
+        <p class="caption">Decide what should start the automation: a pull request, a push, a manual request, a release, or a schedule.</p>
+        <p class="caption">Make sure the commands you want to automate already work locally. CI repeats known commands; it does not create them for you.</p>
+        <p class="caption">Commit the project configuration and dependency lockfile so the runner can reproduce the same environment.</p>
+        <p class="caption">Confirm which branch is the default branch and which checks should eventually be required before merge.</p>
+        <p class="caption">Store passwords, API keys, and tokens under Settings → Secrets and variables → Actions. Never type secret values into workflow YAML.</p>
+      </section>
+
+      <h2>3. Review the current workflow setup</h2>
+      <section class="script-card">
+        <p class="direction">Show: Actions. Select each example workflow in the left sidebar.</p>
+        <p class="caption">This example repository has three small workflows, each with one clear purpose.</p>
+        <p class="caption">Hello Workflow demonstrates a manual run. CI validates the application. Dependency Review evaluates package changes in pull requests.</p>
+        <p class="caption">The sidebar lists workflows. The center shows their runs. Opening a run reveals its jobs, steps, timing, and logs.</p>
+        <p class="caption">A repository can contain multiple independent workflows. Clear names make their purpose and ownership easier to understand.</p>
+      </section>
+
+      <h2>4. Open a basic workflow in your editor</h2>
+      <section class="script-card">
+        <p class="direction">Show: <code>.github/workflows/hello.yml</code> in VS Code. Highlight each key as its caption appears.</p>
+        <p class="caption">Executable workflows are YAML files stored in <code>.github/workflows</code>.</p>
+        <p class="caption">YAML uses indentation to show structure, so spacing is part of the syntax.</p>
+        <p class="caption"><code>name</code> is the workflow label shown in GitHub. <code>on</code> defines the event that starts it.</p>
+        <p class="caption"><code>permissions</code> limits the workflow token. Start read-only and add write access only when the job needs it.</p>
+        <p class="caption"><code>jobs</code> contains the major units of work. Separate jobs can run in parallel or wait for one another.</p>
+        <p class="caption"><code>runs-on</code> chooses the runner. GitHub-hosted runners are temporary Linux, Windows, or macOS machines.</p>
+        <p class="caption"><code>steps</code> run in order inside one job and share that job's checked-out files and environment.</p>
+        <p class="caption"><code>run</code> executes a shell command. <code>uses</code> invokes a reusable action created by GitHub or another publisher.</p>
+      </section>
+
+      <h2>5. Understand triggers, inputs, and reusable actions</h2>
+      <section class="script-card">
+        <p class="direction">Show: <code>hello.yml</code>, then briefly switch to the CI workflow.</p>
+        <p class="caption"><code>workflow_dispatch</code> adds a Run workflow button and can collect typed inputs from the person starting the run.</p>
+        <p class="caption"><code>pull_request</code> is commonly used for checks before merge. <code>push</code> is useful after code reaches a selected branch.</p>
+        <p class="caption">Branch, tag, path, and activity filters prevent workflows from running when they are not relevant.</p>
+        <p class="caption">Expressions inside <code>${{ }}</code> read inputs and GitHub context such as the branch, actor, event, or earlier step result.</p>
+        <p class="caption">Pass user-controlled values through environment variables before using them in shell commands.</p>
+        <p class="caption">Reusable actions accept options under <code>with</code>. Prefer maintained publishers and pin a reviewed version.</p>
+      </section>
+
+      <h2>6. Explain branch protection</h2>
+      <section class="script-card">
+        <p class="direction">Show: Settings → Rules. Open the branch rule or ruleset targeting the default branch.</p>
+        <p class="caption">Workflows report whether a change passed. Branch protection decides whether that result is required for merging.</p>
+        <p class="caption">Protect your default branch by requiring changes to arrive through a pull request.</p>
+        <p class="caption">Require at least one explicit approval so another eligible reviewer examines the change before merge.</p>
+        <p class="caption">Select the important CI jobs as required status checks after they have run successfully at least once.</p>
+        <p class="caption">Keep force pushes and branch deletion blocked to protect the shared history.</p>
+        <p class="caption">The result is a repeatable gate: review the change, pass the automated checks, then merge.</p>
+      </section>
+
+      <h2>7. Run the manual Hello workflow</h2>
+      <section class="script-card">
+        <p class="direction">Show: Actions → Hello Workflow → Run workflow. Enter a name and start it.</p>
+        <p class="caption">Manual workflows are useful for demos, maintenance, backfills, and controlled operations that should start only on request.</p>
+        <p class="caption">Choose the branch, enter the workflow input, and start the run.</p>
+        <p class="direction">Open the completed run and expand both custom steps.</p>
+        <p class="caption">One workflow run can contain several jobs, and every job contains its own ordered steps.</p>
+        <p class="caption">GitHub creates the runner, executes each step, records its duration and output, then removes the temporary runner.</p>
+        <p class="caption">The first custom step prints the provided input. The second reads repository, branch, and actor information.</p>
+        <p class="caption">A green check means the required steps succeeded. A red check means the logs contain evidence of where the run failed.</p>
+      </section>
+
+      <h2>8. Read a typical CI run</h2>
+      <section class="script-card">
+        <p class="direction">Show: A successful CI run. Expand each step one at a time.</p>
+        <p class="caption"><code>checkout</code> copies the repository onto the runner so later commands can use the project files.</p>
+        <p class="caption">A setup action installs the required runtime. This example uses Node, while other projects may set up Python, Java, Go, Ruby, or .NET.</p>
+        <p class="caption">The install step restores exact dependencies from the committed lockfile. In this example, that command is <code>npm ci</code>.</p>
+        <p class="caption">Type-checking catches invalid type usage without needing to run the application.</p>
+        <p class="caption">A fuller CI job may also run tests to verify behavior. A production build confirms the application can be packaged successfully.</p>
+        <p class="caption">Keeping validation tasks in separate steps makes the failing layer easy to identify and reproduce locally.</p>
+        <p class="caption">Start with fast checks. Slow or specialized checks can move into separate jobs that run in parallel.</p>
+      </section>
+
+      <h2>9. Read a Dependency Review run</h2>
+      <section class="script-card">
+        <p class="direction">Show: A Dependency Review run. Expand the dependency-checking step.</p>
+        <p class="caption">Dependency Review runs on pull requests and compares package changes with the pull request's base branch.</p>
+        <p class="caption">It highlights newly introduced dependencies, known vulnerabilities, and relevant license information.</p>
+        <p class="caption">The action requires GitHub's Dependency Graph. Enable it under repository security settings before relying on this check.</p>
+        <p class="caption">If the log says dependency review is unsupported, enable the graph, wait for GitHub to index the manifests, and rerun the failed job.</p>
+        <p class="caption">Once this job is required by branch protection, a failed dependency review prevents the pull request from merging.</p>
+      </section>
+
+      <h2>10. Choose a practical starter set</h2>
+      <section class="script-card">
+        <p class="direction">Show: The workflow list or the commented workflow template.</p>
+        <p class="caption">A common CI sequence is: Install, Lint, Type Check, Test, then Build.</p>
+        <p class="caption">Only add a command after it exists and passes locally. A missing test or lint script will make CI fail without adding useful coverage.</p>
+        <p class="caption">Dependency Review, secret scanning, and code scanning add security checks beyond basic compilation and tests.</p>
+        <p class="caption">Keep deployment in a separate workflow and protect production with environments, restricted permissions, and approvals.</p>
+        <p class="caption">Use manual workflows for occasional operations and scheduled workflows for predictable maintenance.</p>
+        <p class="caption">Prefer official or trusted actions, pin versions, grant minimal permissions, and keep required checks fast enough for everyday pull requests.</p>
+        <p class="caption">Start small. Every workflow should have a clear trigger, purpose, owner, and response when it fails.</p>
+      </section>
+
+      <h2>11. Finish with learning references</h2>
+      <section class="script-card">
+        <p class="direction">Show: The lesson pages, cheat sheet, and commented YAML template.</p>
+        <p class="caption">Use the companion lesson pages to review manual workflows, CI, and dependency security in small steps.</p>
+        <p class="caption">The cheat sheet summarizes the vocabulary. The commented YAML template explains common sections and alternative options.</p>
+        <p class="caption">Use the template as a reference, then replace its triggers, runtime, and commands with the needs of your own repository.</p>
+        <p class="caption">Each resource links to official GitHub documentation for deeper reading.</p>
+        <p class="caption">Begin with one useful workflow, make its result easy to understand, then enforce it with branch protection.</p>
+      </section>
+
+      <h2>Official references</h2>
+      <ul>
+        <li><a href="https://docs.github.com/en/actions/get-started/quickstart">GitHub Actions quickstart</a></li>
+        <li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository">Repository Actions settings</a></li>
+        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">Workflow syntax</a></li>
+        <li><a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow">Manual workflow runs</a></li>
+        <li><a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets">Using secrets</a></li>
+        <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges/in-your-repository/managing-protected-branches/about-protected-branches">Protected branches</a></li>
+        <li><a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/enable-dependency-graph">Dependency Graph</a></li>
+      </ul>
+
+      <nav>
+        <a href="github-actions-cheat-sheet.html">Cheat sheet</a>
+        <a href="github-actions-workflow-template.yml">Commented workflow template</a>
+        <a href="../lessons/0001-run-the-hello-workflow.html">Lesson 1</a>
+      </nav>
+    </main>
+  </body>
+</html>
