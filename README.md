@@ -38,7 +38,10 @@ Start with [lesson 1](lessons/0001-run-the-hello-workflow.html), or keep the
 [GitHub Actions cheat sheet](reference/github-actions-cheat-sheet.html) open
 while reading the workflow files. PMs can also use the commented
 [workflow template](reference/github-actions-workflow-template.yml) to see the
-main parts together. Run the same application validation locally with:
+main parts together. The
+[silent tutorial script](reference/github-actions-silent-tutorial-script.html)
+provides short on-screen captions for recording the walkthrough without
+narration. Run the same application validation locally with:
 
 ```bash
 npm run check

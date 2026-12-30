@@ -75,6 +75,30 @@ a {
   background: #fff5e5;
 }
 
+.script-card {
+  margin: 1.25rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid #deddd4;
+  border-radius: 0.75rem;
+  background: #faf9f3;
+}
+
+.script-card p:last-child {
+  margin-bottom: 0;
+}
+
+.direction {
+  color: #667165;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.caption {
+  padding-left: 1rem;
+  border-left: 3px solid #2e6652;
+  font-weight: 600;
+}
+
 nav {
   display: flex;
   flex-wrap: wrap;
